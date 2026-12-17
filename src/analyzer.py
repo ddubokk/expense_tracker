@@ -20,7 +20,7 @@ def analyze_expenses(transactions: list[Transaction]) -> ExpenseReport:
         category_sums[category] = round(category_sums[category], 2)
 
     return ExpenseReport(
-        total_sum=total_sum,
-        category_sums=category_sums,
-        transaction_count=transaction_count,
+    total_amount=total_sum,
+    by_category=category_sums,
+    transactions_count=transaction_count,
     )
