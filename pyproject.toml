@@ -20,3 +20,16 @@ isort = "^9.0.2"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+strict = true
+
+[tool.pytest]
+minversion = "6.0"
+addopts = "--doctest-modules --ignore-glob="*.pyi""
