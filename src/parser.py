@@ -37,7 +37,18 @@ def parse_expenses(file_path: Path) -> list[Transaction]:
                     transactions.append(transaction)
                 except ValidationError as e:
                     # Пропуск битых строк (неверный формат или данные)
-                    logger.warning(f"Validation error in row {row}: {e}")
+                    error_msg_parts = []
+                    for err in e.errors():
+                        msg = err["msg"]
+                        if err["loc"]:
+                            msg = f"{err['loc'][0]}: {msg}"
+                        error_msg_parts.append(msg)
+                    error_messages = ", ".join(error_msg_parts)
+                    logger.warning(
+                        "Validation error in row %s: %s",
+                        row,
+                        error_messages,
+                    )
                 except KeyError as e:
                     # Пропуск строк с отсутствующими колонками
                     logger.warning(f"Missing column {e} in row {row}")

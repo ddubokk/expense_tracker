@@ -48,7 +48,12 @@ poetry run python -m src.main expenses.csv
 
 Пример вывода:
 ```text
-total_amount=2250.75 by_category={'Food': 1800.75, 'Transport': 450.0} transactions_count=3
+=== Отчет по расходам ===
+Количество операций: 3
+Общая сумма: 2250.75
+Категории:
+  - Food: 1800.75
+  - Transport: 450.00
 ```
 
 ## Проверка линтеров и тестов
