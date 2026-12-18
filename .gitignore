@@ -1,16 +1,14 @@
 # Python
-# Virtual environment
-venv/
-
-# PyInstaller
-# {cache_path}/
-
-# Python package files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Testing
+# Virtual environment & secrets
+.venv/
+venv/
+.env
+
+# Testing & linters
 .pytest_cache/
 .mypy_cache/
 .coverage
@@ -18,3 +16,6 @@ __pycache__/
 # IDEs
 .idea/
 .vscode/
+
+# Data
+*.csv
