@@ -4,6 +4,7 @@
 """
 
 from datetime import date
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -22,6 +23,21 @@ class Transaction(BaseModel):
     category: str
     amount: float = Field(gt=0)
     description: str = ""
+
+
+class ParsedTransaction(BaseModel):
+    """Легкая модель транзакции для ответа Gemini без ограничений gt=0."""
+
+    date: str
+    category: str
+    amount: float
+    description: Optional[str] = None
+
+
+class ReceiptParseResult(BaseModel):
+    """Модель-обертка для результатов распознавания списка транзакций."""
+
+    transactions: list[ParsedTransaction]
 
 
 class ExpenseReport(BaseModel):

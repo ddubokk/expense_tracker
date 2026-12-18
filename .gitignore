@@ -19,3 +19,23 @@ venv/
 
 # Data
 *.csv
+
+@"
+
+# Databases & user data
+*.db
+*.sqlite
+*.sqlite3
+data/
+*.jpg
+*.jpeg
+*.png
+"@ | Add-Content -Encoding utf8 .gitignore
+# Databases & user data
+*.db
+*.sqlite
+*.sqlite3
+data/
+*.jpg
+*.jpeg
+*.png

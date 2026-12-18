@@ -1,6 +1,6 @@
 # Expense Tracker
 
-Консольное приложение на Python для анализа личных расходов из CSV-файлов. Проект использует Poetry для управления зависимостями, Pydantic для валидации данных и Pytest для тестирования.
+Приложение на Python для учета и анализа личных расходов (через CSV-файлы и Telegram-бота). Проект использует Poetry для управления зависимостями, Pydantic для валидации данных, Google Gemini для распознавания чеков и Pytest для тестирования.
 
 ## Структура папок
 
@@ -8,16 +8,23 @@
 expense_tracker/
 ├── src/
 │   ├── __init__.py
-│   ├── analyzer.py   # Модуль агрегации и анализа расходов
-│   ├── main.py       # Точка входа CLI
-│   ├── parser.py     # Модуль чтения и валидации CSV
-│   └── schemas.py    # Pydantic-модели (Transaction, ExpenseReport)
+│   ├── analyzer.py     # Модуль агрегации и анализа расходов
+│   ├── bot.py          # Telegram-бот (aiogram)
+│   ├── config.py       # Конфигурация приложения (pydantic-settings)
+│   ├── main.py         # Точка входа CLI
+│   ├── parser.py       # Модуль чтения и валидации CSV
+│   ├── schemas.py      # Pydantic-модели (Transaction, ExpenseReport)
+│   ├── storage.py      # Хранилище данных SQLite
+│   └── vision_parser.py# Модуль распознавания чеков (Google GenAI)
 ├── tests/
-│   ├── test_core.py  # Юнит-тесты парсера и анализатора
-│   └── test_main.py  # Тесты CLI
-├── pyproject.toml    # Конфигурация проекта и зависимостей (Poetry)
-├── poetry.lock       # Зафиксированные версии зависимостей
-└── README.md         # Документация проекта
+│   ├── test_config.py  # Тесты конфигурации
+│   ├── test_core.py    # Юнит-тесты парсера и анализатора
+│   ├── test_main.py    # Тесты CLI
+│   ├── test_storage.py # Тесты хранилища SQLite
+│   └── test_vision.py  # Тесты распознавания чеков
+├── pyproject.toml      # Конфигурация проекта и зависимостей (Poetry)
+├── poetry.lock         # Зафиксированные версии зависимостей
+└── README.md           # Документация проекта
 ```
 
 ## Установка через Poetry
@@ -30,7 +37,25 @@ expense_tracker/
    poetry install
    ```
 
-## Пример запуска из терминала
+## Настройка и запуск Telegram-бота
+
+1. Скопируйте файл `.env.example` в `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Заполните переменные окружения в файле `.env`:
+   - `TELEGRAM_BOT_TOKEN` — токен вашего Telegram-бота, полученный от @BotFather.
+   - `GEMINI_API_KEY` — API-ключ Google GenAI для распознавания чеков.
+   - `ALLOWED_USER_IDS` — список Telegram ID пользователей через запятую (например, `123456789,987654321`), которым разрешено пользоваться ботом. Остальные запросы бот игнорирует.
+   - `PROXY_URL` — прокси (опционально, например, `http://proxy.server:port` или `socks5://...`).
+   - `DATABASE_PATH` — путь к файлу SQLite базы данных (по умолчанию `data/expenses.db`).
+
+3. Запустите Telegram-бота:
+   ```bash
+   poetry run python -m src.bot
+   ```
+
+## Пример запуска CLI-утилиты
 
 Для запуска утилиты подготовьте CSV-файл (например, `expenses.csv`) со следующим содержимым:
 
