@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock, patch
 
-from src.schemas import ParsedTransaction, ReceiptParseResult, Transaction
+from src.schemas import ParsedTransaction, ReceiptParseResult
 from vision_parser import parse_receipt_image
 
 

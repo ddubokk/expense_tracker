@@ -17,12 +17,14 @@ class Transaction(BaseModel):
         category: Категория расхода.
         amount: Сумма транзакции (должна быть строго больше 0).
         description: Описание или примечание к транзакции.
+        receipt_id: Уникальный идентификатор чека.
     """
 
     date: date
     category: str
     amount: float = Field(gt=0)
     description: str = ""
+    receipt_id: str = ""
 
 
 class ParsedTransaction(BaseModel):

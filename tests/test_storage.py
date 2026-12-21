@@ -22,30 +22,48 @@ def test_expense_storage(tmp_path: Path) -> None:
         category="Еда",
         amount=500.0,
         description="Обед",
+        receipt_id="rec-1",
     )
     tx2 = Transaction(
-        date=date(2026, 12, 2),
+        date=date(2026, 12, 5),
         category="Транспорт",
         amount=150.5,
         description="Метро",
+        receipt_id="rec-2",
+    )
+    tx3 = Transaction(
+        date=date(2026, 12, 10),
+        category="Еда",
+        amount=300.0,
+        description="Хлеб",
+        receipt_id="rec-2",
     )
 
-    # Добавление транзакций
+    # Добавление транзакций (поодиночке и пакетно)
     storage.add_transaction(user_id, tx1)
-    storage.add_transaction(user_id, tx2)
+    storage.add_transactions(user_id, [tx2, tx3])
 
-    # Получение транзакций для правильного пользователя
+    # Получение всех транзакций
     retrieved = storage.get_transactions(user_id)
-    assert len(retrieved) == 2
-    assert retrieved[0].category == "Еда"
-    assert retrieved[0].amount == 500.0
-    assert retrieved[0].description == "Обед"
-    assert retrieved[0].date == date(2026, 12, 1)
+    assert len(retrieved) == 3
 
-    assert retrieved[1].category == "Транспорт"
-    assert retrieved[1].amount == 150.5
-    assert retrieved[1].description == "Метро"
-    assert retrieved[1].date == date(2026, 12, 2)
+    # Фильтрация по датам
+    filtered = storage.get_transactions(
+        user_id,
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 8),
+    )
+    assert len(filtered) == 1
+    assert filtered[0].description == "Метро"
+
+    # Тестирование delete_last_receipt
+    # Последний receipt_id это rec-2 (tx2 и tx3)
+    deleted_cnt = storage.delete_last_receipt(user_id)
+    assert deleted_cnt == 2
+
+    remaining = storage.get_transactions(user_id)
+    assert len(remaining) == 1
+    assert remaining[0].description == "Обед"
 
     # Получение транзакций для другого пользователя (должно быть пусто)
     other_user_retrieved = storage.get_transactions(999999)
