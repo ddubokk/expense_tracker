@@ -10,9 +10,7 @@ def test_parse_expenses_valid(
 ):
     # Create a CSV file with valid data
     csv_path = tmp_path / "expenses.csv"
-    csv_path.write_text(
-        "date,category,amount,description\n" "2026-12-01,Food,150.5,Lunch"
-    )
+    csv_path.write_text("date,category,amount,description\n" "2026-12-01,Food,150.5,Lunch")
 
     # Parse the CSV
     transactions = parse_expenses(csv_path)
@@ -29,9 +27,7 @@ def test_parse_expenses_valid(
 
 def test_parse_expenses_invalid_row(tmp_path, caplog):
     csv_path = tmp_path / "invalid.csv"
-    csv_path.write_text(
-        "date,category,amount,description\n" "invalid_date,Food,-10,Bad data"
-    )
+    csv_path.write_text("date,category,amount,description\n" "invalid_date,Food,-10,Bad data")
 
     transactions = parse_expenses(csv_path)
     assert len(transactions) == 0

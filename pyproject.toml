@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "expense-tracker"
 version = "0.1.0"
-description = ""
+description = "CLI и Telegram-бот для учета расходов с распознаванием чеков через Gemini Vision"
 authors = ["Alex Bakal <ddubokk@gmail.com>"]
 readme = "README.md"
 package-mode = false
@@ -27,19 +27,27 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.black]
-line-length = 88
-
-[tool.flake8]
-max-line-length = 88
+line-length = 119
+exclude = '''
+/(
+    \.git
+  | \.mypy_cache
+  | \.pytest_cache
+  | \.venv
+  | venv
+  | data
+)/
+'''
 
 [tool.isort]
 profile = "black"
+line_length = 119
 
 [tool.mypy]
 strict = true
 mypy_path = "src"
-
-
+exclude = ["venv", "\\.venv"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]

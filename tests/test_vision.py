@@ -3,7 +3,7 @@
 from unittest.mock import MagicMock, patch
 
 from src.schemas import ParsedTransaction, ReceiptParseResult
-from vision_parser import parse_receipt_image
+from vision_parser import parse_expense_text, parse_receipt_image
 
 
 @patch("vision_parser.genai.Client")
@@ -74,3 +74,42 @@ def test_parse_receipt_image_text_fallback(
     assert result[0].category == "Кафе"
     assert result[0].amount == 450.5
     assert result[0].description == "Кофе"
+
+
+@patch("vision_parser.genai.Client")
+def test_parse_expense_text_success(
+    mock_client_cls: MagicMock,
+) -> None:
+    """Тестирует успешный парсинг текстовых трат с моком GenAI Client."""
+    mock_client = MagicMock()
+    mock_client_cls.return_value = mock_client
+
+    expected_tx = ParsedTransaction(
+        date="2026-06-03",
+        category="Кафе",
+        amount=250.0,
+        description="Кофе",
+    )
+    expected_result = ReceiptParseResult(transactions=[expected_tx])
+
+    mock_response = MagicMock()
+    mock_response.parsed = expected_result
+    mock_response.text = expected_result.model_dump_json()
+    mock_client.models.generate_content.return_value = mock_response
+
+    text = "Кофе 250"
+    result = parse_expense_text(
+        text=text,
+        api_key="fake_api_key",
+        proxy_url="http://proxy:3128",
+    )
+
+    assert len(result) == 1
+    assert result[0].date.isoformat() == "2026-06-03"
+    assert result[0].category == "Кафе"
+    assert result[0].amount == 250.0
+    assert result[0].description == "Кофе"
+    mock_client_cls.assert_called_once_with(
+        api_key="fake_api_key",
+    )
+    mock_client.models.generate_content.assert_called_once()

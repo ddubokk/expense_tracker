@@ -65,6 +65,11 @@ def test_expense_storage(tmp_path: Path) -> None:
     assert len(remaining) == 1
     assert remaining[0].description == "Обед"
 
+    # Тестирование delete_all_transactions
+    deleted_all_cnt = storage.delete_all_transactions(user_id)
+    assert deleted_all_cnt == 1
+    assert len(storage.get_transactions(user_id)) == 0
+
     # Получение транзакций для другого пользователя (должно быть пусто)
     other_user_retrieved = storage.get_transactions(999999)
     assert len(other_user_retrieved) == 0

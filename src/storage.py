@@ -188,3 +188,22 @@ class ExpenseStorage:
             deleted_count = cursor.rowcount
             conn.commit()
             return deleted_count
+
+    def delete_all_transactions(self, user_id: int) -> int:
+        """Удаляет все транзакции конкретного пользователя
+
+        и возвращает количество удаленных строк.
+        """
+        self.init_db()
+        with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                DELETE FROM transactions
+                WHERE user_id = ?
+                """,
+                (user_id,),
+            )
+            deleted_count = cursor.rowcount
+            conn.commit()
+            return deleted_count

@@ -1,0 +1,5 @@
+@"
+[flake8]
+max-line-length = 118
+extend-ignore = E203, W503
+"@ | Set-Content -Encoding utf8 .flake8
